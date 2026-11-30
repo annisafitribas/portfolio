@@ -2628,3 +2628,82 @@ body.dark .project-tags span {
 
     border-color: #1e293b;
 }
+
+/* =========================================================
+   PROJECTS GRID & ANIMATED LINK
+========================================================= */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+@media (min-width: 768px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.project-title-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--heading-color, #0f172a);
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.3s ease;
+}
+
+.project-title-link span {
+    position: relative;
+}
+
+.project-title-link span::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background-color: var(--primary-color, #2563eb);
+    transition: width 0.3s ease-in-out;
+}
+
+.project-title-link:hover {
+    color: var(--primary-color, #2563eb);
+}
+
+.project-title-link:hover span::after {
+    width: 100%;
+}
+
+.project-title-link .link-icon {
+    font-size: 0.82em;
+    opacity: 0.7;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.project-title-link:hover .link-icon {
+    opacity: 1;
+    transform: translate(3px, -3px);
+}
+
+body.dark .project-title-link,
+body.dark-mode .project-title-link,
+html.dark .project-title-link {
+    color: var(--heading-dark, #f8fafc);
+}
+
+body.dark .project-title-link:hover,
+body.dark-mode .project-title-link:hover,
+html.dark .project-title-link:hover {
+    color: #60a5fa;
+}
+
+body.dark .project-title-link span::after,
+body.dark-mode .project-title-link span::after,
+html.dark .project-title-link span::after {
+    background-color: #60a5fa;
+}
